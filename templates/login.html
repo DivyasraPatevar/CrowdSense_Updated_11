@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ "Create administrator" if setup else "Sign in" }} - CrowdSense{% endblock %}
+{% block body %}
+<main class="auth">
+  <p style="margin-bottom:1rem"><a class="brand" href="{{ url_for('pages.landing') }}"><img src="{{ url_for('static', filename='images/logo.svg') }}" alt="">CROWDSENSE</a></p>
+  <div class="card">
+    <h2 style="margin-bottom:.8rem">{{ "Create the administrator account" if setup else "Authority sign in" }}</h2>
+    {% if blocked %}
+      <div class="banner">First-time setup must be done on the computer that runs CrowdSense.</div>
+    {% else %}
+      {% if error %}<div class="banner error" role="alert">{{ error }}</div>{% endif %}
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>Username<input name="username" required minlength="3" maxlength="32" autocomplete="username" autofocus></label>
+        <label>Password<input type="password" name="password" required {% if setup %}minlength="8" autocomplete="new-password"{% else %}autocomplete="current-password"{% endif %} maxlength="128"></label>
+        {% if setup %}<label>Confirm password<input type="password" name="confirm" required minlength="8" maxlength="128" autocomplete="new-password"></label>{% endif %}
+        <button class="btn primary">{{ "Create account" if setup else "Sign in" }}</button>
+      </form>
+    {% endif %}
+  </div>
+  <p class="small" style="margin-top:1rem"><a href="{{ url_for('pages.public') }}">Go to the Public Dashboard</a></p>
+</main>
+{% endblock %}

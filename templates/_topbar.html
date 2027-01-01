@@ -1,0 +1,9 @@
+<header class="topbar">
+  <a class="brand" href="{{ url_for('pages.landing') }}"><img src="{{ url_for('static', filename='images/logo.svg') }}" alt="">CROWDSENSE</a>
+  <nav>
+    <a href="{{ url_for('pages.landing') }}#how">How it works</a>
+    <a href="{{ url_for('pages.landing') }}#features">Features</a>
+    <a href="{{ url_for('pages.public') }}">Public Dashboard</a>
+    <a class="btn sm" href="{{ url_for('pages.overview') }}">Authority Dashboard</a>
+  </nav>
+</header>

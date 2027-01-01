@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}CrowdSense - From Surveillance to Crowd Intelligence{% endblock %}
+{% block body %}
+{% include "_topbar.html" %}
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">AI-Powered Real-Time Crowd Intelligence</div>
+      <h1>From Surveillance to <span>Crowd Intelligence.</span></h1>
+      <p>CrowdSense turns video into zone-by-zone crowd counts, early overcrowding alerts and historical insight, so visitors can find space and authorities can act sooner. No faces are recognised and no identities are collected.</p>
+      <div class="actions">
+        <a class="btn primary" href="{{ url_for('pages.public') }}">Public Dashboard</a>
+        <a class="btn" href="{{ url_for('pages.overview') }}">Authority Dashboard</a>
+      </div>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 420 290" role="img" aria-label="Illustration of a station divided into colour-coded zones">
+        <g fill="none" stroke-width="1.5">
+          <rect x="6" y="6" width="130" height="130" rx="12" fill="#22c55e14" stroke="#22c55e"/>
+          <rect x="146" y="6" width="268" height="130" rx="12" fill="#f5b30b14" stroke="#f5b30b"/>
+          <rect x="6" y="146" width="268" height="62" rx="12" fill="#ef444418" stroke="#ef4444"/>
+          <rect x="6" y="218" width="268" height="62" rx="12" fill="#22c55e14" stroke="#22c55e"/>
+          <rect x="284" y="146" width="130" height="134" rx="12" fill="#f5b30b14" stroke="#f5b30b"/>
+        </g>
+        <g fill="#8ea6c9" font-size="11"><text x="16" y="24">Entrance</text><text x="156" y="24">Waiting Hall</text><text x="16" y="164">Platform 1</text><text x="16" y="236">Platform 2</text><text x="294" y="164">Ticket Counter</text></g>
+        <g fill="#e8f1ff">
+          {% for x,y in [(40,60),(92,88),(60,108),(178,55),(214,92),(250,60),(292,104),(330,50),(370,80),(200,112),(352,112),(30,188),(52,180),(70,194),(92,182),(112,190),(130,178),(150,192),(172,184),(196,190),(220,180),(245,194),(60,252),(180,258),(310,190),(340,215),(372,195),(322,250),(384,248)] %}
+          <circle class="dot" cx="{{x}}" cy="{{y}}" r="4.5"/>
+          {% endfor %}
+        </g>
+      </svg>
+      <p class="small muted" style="margin:0">Illustration, not live data.</p>
+    </div>
+  </div>
+
+  <section class="block" id="how">
+    <h2>How it works</h2>
+    <div class="grid g4">
+      <div class="card step"><b>1</b><h3>Capture</h3><p class="muted">An authorised recorded video or webcam supplies frames, processed in memory.</p></div>
+      <div class="card step"><b>2</b><h3>Detect &amp; track</h3><p class="muted">YOLO finds people and ByteTrack follows them between frames.</p></div>
+      <div class="card step"><b>3</b><h3>Map to zones</h3><p class="muted">Each person is counted in a zone and compared with its capacity.</p></div>
+      <div class="card step"><b>4</b><h3>Act</h3><p class="muted">Dashboards, alerts and history show where and when pressure builds.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="features">
+    <h2>Features</h2>
+    <div class="grid g3">
+      <div class="card"><h3>Zone-wise density</h3><p class="muted">Green, Yellow and Red status from configurable capacity thresholds.</p></div>
+      <div class="card"><h3>Intelligent alerts</h3><p class="muted">Over capacity, sudden surges, sustained crowding and above-normal levels.</p></div>
+      <div class="card"><h3>Historical analytics</h3><p class="muted">Peak hours, daily and weekly comparisons, and expected crowd levels.</p></div>
+      <div class="card"><h3>Visitor guidance</h3><p class="muted">Less crowded areas and likely levels for the next few hours.</p></div>
+      <div class="card"><h3>Demonstration mode</h3><p class="muted">Clearly labelled simulated data when no camera or model is available.</p></div>
+      <div class="card"><h3>Privacy by design</h3><p class="muted">No facial recognition. Only counts and alerts are stored; footage is temporary.</p></div>
+    </div>
+  </section>
+</main>
+<footer>CrowdSense prototype. Counts are estimates and must not be the only basis for safety decisions.</footer>
+{% endblock %}

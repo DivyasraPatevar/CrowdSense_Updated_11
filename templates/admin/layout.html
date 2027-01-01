@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} - CrowdSense Authority{% endblock %}
+{% block body %}
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="row">
+      <a class="brand" href="{{ url_for('pages.landing') }}"><img src="{{ url_for('static', filename='images/logo.svg') }}" alt="">CROWDSENSE</a>
+      <button class="btn sm" id="menu" aria-label="Toggle menu">Menu</button>
+    </div>
+    <nav>
+      {% for key, name in pages.items() %}
+      <a href="{{ url_for('pages.' ~ key) }}" class="{{ 'active' if key == page }}">{{ name }}</a>
+      {% endfor %}
+      <a href="{{ url_for('pages.public') }}">Public Dashboard</a>
+    </nav>
+    <div class="foot">
+      <span class="muted">Signed in as <b>{{ current_user.username }}</b></span>
+      <form method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn sm" id="logout">Log out</button>
+      </form>
+    </div>
+  </aside>
+  <main class="main" data-page="{{ page }}">
+    <div class="page-head">
+      <h1>{{ title }}</h1>
+      <div class="actions">
+        {% if page != 'settings' %}<label>Location<select id="location"></select></label>{% endif %}
+        {% if page in ('overview','analytics','alerts') %}
+        <label>Data source<select id="dataset"><option value="demo">Demonstration (simulated)</option><option value="ai">AI detection (actual)</option></select></label>
+        {% endif %}
+      </div>
+    </div>
+    {% if page in ('overview','analytics','alerts') %}<div class="banner" id="mode" role="status">Loading...</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/vendor/chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

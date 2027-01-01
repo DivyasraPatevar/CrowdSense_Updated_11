@@ -1,0 +1,25 @@
+{% extends "admin/layout.html" %}
+{% block content %}
+<div class="grid g2">
+  <form class="card" id="thresholds">
+    <h2 style="margin-bottom:.8rem">Crowd thresholds and alert rules</h2>
+    <div class="grid g2" style="margin:0">
+      <label>Green below (% of capacity)<input type="number" name="green_max" min="1" max="99" required></label>
+      <label>Yellow up to (%), Red above<input type="number" name="yellow_max" min="2" max="100" required></label>
+      <label>Surge: rise of at least (%)<input type="number" name="surge_percent" min="5" max="500" required></label>
+      <label>Surge: minimum extra people<input type="number" name="surge_min_people" min="1" max="10000" required></label>
+      <label>Surge window (seconds)<input type="number" name="surge_window" min="10" max="600" required></label>
+      <label>Sustained overcrowding after (seconds)<input type="number" name="sustained_seconds" min="10" max="3600" required></label>
+      <label>Above average by (%)<input type="number" name="above_avg_percent" min="5" max="500" required></label>
+      <label>Above average: minimum extra people<input type="number" name="above_avg_min_people" min="1" max="10000" required></label>
+    </div>
+    <button class="btn primary">Save settings</button>
+  </form>
+  <form class="card" id="password" style="align-self:start">
+    <h2 style="margin-bottom:.8rem">Change password</h2>
+    <label>Current password<input type="password" name="current_password" required autocomplete="current-password"></label>
+    <label>New password (8+ characters)<input type="password" name="new_password" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+    <button class="btn primary">Change password</button>
+  </form>
+</div>
+{% endblock %}

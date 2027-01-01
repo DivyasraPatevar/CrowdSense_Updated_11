@@ -1,0 +1,11 @@
+# Web application
+Flask==3.1.3
+Werkzeug==3.1.9
+
+# AI detection (torch is installed automatically by ultralytics)
+ultralytics==8.4.264
+opencv-python==4.14.0.94
+lap==0.5.14
+
+# Tests
+pytest>=8

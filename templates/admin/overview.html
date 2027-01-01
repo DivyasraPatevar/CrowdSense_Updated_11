@@ -1,0 +1,24 @@
+{% extends "admin/layout.html" %}
+{% block content %}
+<div class="grid g4">
+  <div class="card stat"><div class="label" id="totallabel">Total people</div><div class="value" id="total">-</div><div class="muted small" id="capacity"></div></div>
+  <div class="card stat"><div class="label">Density status</div><div class="value" id="status">-</div><div class="small" id="highzones"></div><div class="muted small" id="updated"></div></div>
+  <div class="card stat"><div class="label">Vs usual this hour</div><div class="value" id="versus">-</div><div class="muted small" id="usual"></div></div>
+  <div class="card stat"><div class="label">Active alerts</div><div class="value" id="alertcount">-</div><div class="muted small" id="peak"></div></div>
+</div>
+<div class="grid g3" id="zones"></div>
+<section class="card grid">
+  <div class="card-head"><div><h2>Recommended Actions</h2><p class="muted small">Decision-support actions for authorities. Not automatic emergency instructions.</p></div></div>
+  <div class="recommendations admin-recommendations" id="recommendations"></div>
+</section>
+<div class="grid g21">
+  <div class="card"><h2>Current crowd vs historical average</h2><div class="chart"><canvas id="compare"></canvas></div></div>
+  <div class="card"><h2>Alert panel</h2><ul class="list" id="alerts"></ul></div>
+</div>
+<div class="card grid"><h2>Last 24 hours</h2><div class="chart"><canvas id="trend"></canvas></div></div>
+<div class="card" id="surgebox">
+  <h2>Demo control: simulate a surge</h2>
+  <p class="muted small" style="margin:.3rem 0 .8rem">Raises one zone's <b>simulated</b> crowd for 3 minutes to demonstrate alerts.</p>
+  <div class="actions"><select id="surgezone" style="max-width:260px"></select><button class="btn primary" id="surge">Start surge</button></div>
+</div>
+{% endblock %}

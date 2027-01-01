@@ -1,0 +1,41 @@
+{% extends "admin/layout.html" %}
+{% block content %}
+<div class="banner ai" id="ai">Checking AI availability...</div>
+<div class="grid g2">
+  <form class="card" id="upload">
+    <h2 style="margin-bottom:.8rem">Upload a recorded video</h2>
+    <label>Name (optional)<input name="name" maxlength="60"></label>
+    <label>Video file (MP4, AVI, MOV, MKV, WEBM; max 500 MB)<input type="file" name="video" accept=".mp4,.avi,.mov,.mkv,.webm" required></label>
+    <label class="check"><input type="checkbox" name="authorised" value="yes" required>I am authorised or licensed to use this footage.</label>
+    <button class="btn primary">Upload</button> <span class="muted small" id="progress"></span>
+    <p class="muted small" style="margin-top:.6rem">The file is temporary: deleted when you remove the source, when a non-looped analysis ends, or at the next restart.</p>
+  </form>
+  <form class="card" id="webcam">
+    <h2 style="margin-bottom:.8rem">Add a webcam</h2>
+    <label>Name<input name="name" required maxlength="60" value="Desk webcam"></label>
+    <label>Camera number (0 is usually the built-in one)<input type="number" name="device_index" min="0" max="9" value="0" required></label>
+    <button class="btn primary">Add webcam</button>
+    <p class="muted small" style="margin-top:.6rem">Uses a camera attached to the computer running CrowdSense.</p>
+  </form>
+</div>
+<div class="card grid"><h2>Video sources at this location</h2><div id="sources"></div></div>
+
+<div class="card grid" id="editor" hidden>
+  <div class="card-head"><h2>Zone regions for <span id="editorname"></span></h2><button class="btn sm" id="closeeditor">Close</button></div>
+  <p class="muted small">Pick a zone, then drag a rectangle over the area it covers. People are assigned by where their feet are.</p>
+  <div class="actions" style="margin:.7rem 0">
+    <select id="regionzone" style="max-width:240px" aria-label="Zone to draw"></select>
+    <button class="btn sm" id="fullframe">Whole frame = this zone</button>
+    <button class="btn sm" id="gridlayout">Split frame into all zones</button>
+    <button class="btn sm danger" id="clearregions">Clear</button>
+    <button class="btn sm primary" id="saveregions">Save regions</button>
+  </div>
+  <div class="stage"><img id="snapshot" alt="First frame of the source"><canvas id="draw"></canvas></div>
+</div>
+
+<div class="card" id="livebox" hidden>
+  <div class="card-head"><h2><span class="live-dot"></span>AI detection: <span id="livename"></span></h2><button class="btn danger" id="stop">Stop detection</button></div>
+  <p class="muted small" id="livestats" style="margin-bottom:.7rem"></p>
+  <img class="feed" id="feed" alt="Annotated video with detected people">
+</div>
+{% endblock %}

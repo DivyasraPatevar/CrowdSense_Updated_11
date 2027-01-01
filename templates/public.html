@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Public Dashboard - CrowdSense{% endblock %}
+{% block body %}
+{% include "_topbar.html" %}
+<main class="wrap">
+  <div class="page-head">
+    <div><h1>How busy is it?</h1><div class="muted small"><span class="live-dot"></span>Updated <span id="updated">-</span></div></div>
+    <label>Location<select id="location"></select></label>
+  </div>
+  <div class="banner" id="source" role="status">Loading...</div>
+  <div class="grid g3">
+    <div class="card stat"><div class="label">People right now</div><div class="value" id="total">-</div><div class="muted small" id="capacity"></div></div>
+    <div class="card stat"><div class="label">Overall status</div><div class="value" id="status">-</div><div class="muted small" id="high"></div></div>
+    <div class="card"><h2>Less crowded right now</h2><div id="suggestions" class="small"></div></div>
+  </div>
+  <div class="card-head"><h2>Zones</h2><div class="actions small" id="legend"></div></div>
+  <div class="grid g3" id="zones"></div>
+  <p class="muted small" id="uncovered" style="margin-bottom:1rem"></p>
+
+  <section class="card grid">
+    <div class="card-head"><div><h2>Recommended Actions</h2><p class="muted small">Personalised decision support based on current and historical crowd statistics.</p></div></div>
+    <div class="recommendations" id="recommendations"></div>
+  </section>
+
+  <div class="banner">Busy hours, trends and expected levels below are based on <b>demonstration data</b> (sample and simulated).</div>
+  <div class="grid g3">
+    <div class="card"><h2>Busiest hours</h2><ul class="list" id="peaks"></ul></div>
+    <div class="card" style="grid-column:span 2"><h2>Expected over the next hours</h2><p class="muted small">From historical averages; not a guarantee.</p><div class="grid g4" id="outlook" style="margin:.8rem 0 0"></div></div>
+  </div>
+  <div class="card grid"><h2>Today compared with expected (<span id="weekday"></span>)</h2><div class="chart"><canvas id="expected"></canvas></div></div>
+  <div class="grid g2">
+    <div class="card"><h2>Last 24 hours</h2><div class="chart"><canvas id="trend"></canvas></div></div>
+    <div class="card"><h2>Last 7 days</h2><div class="chart"><canvas id="daily"></canvas></div></div>
+  </div>
+</main>
+<footer>No camera footage is shown here. Counts are estimates.</footer>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/vendor/chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/public.js') }}"></script>
+{% endblock %}

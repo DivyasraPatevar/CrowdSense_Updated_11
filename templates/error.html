@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} - CrowdSense{% endblock %}
+{% block body %}
+<main class="auth"><div class="card"><h2>Error {{ code }}</h2><p class="muted" style="margin:.6rem 0 1rem">{{ message }}</p>
+<a class="btn" href="{{ url_for('pages.landing') }}">Back to home</a></div></main>
+{% endblock %}

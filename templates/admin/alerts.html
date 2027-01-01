@@ -1,0 +1,10 @@
+{% extends "admin/layout.html" %}
+{% block content %}
+<div class="card">
+  <div class="card-head"><h2>Alert history</h2>
+    <select id="state" style="max-width:200px" aria-label="Filter alerts"><option value="all">All alerts</option><option value="active">Active</option><option value="resolved">Resolved</option></select></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Severity</th><th>Zone</th><th>Count</th><th>Time</th><th>Description</th><th>State</th></tr></thead>
+    <tbody id="rows"></tbody></table></div>
+</div>
+{% endblock %}

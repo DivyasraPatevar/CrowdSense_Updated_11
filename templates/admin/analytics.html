@@ -1,0 +1,19 @@
+{% extends "admin/layout.html" %}
+{% block content %}
+<div class="card-head">
+  <label style="margin:0;min-width:220px">Zone (hourly charts)<select id="zone"><option value="">All zones</option></select></label>
+  <a class="btn" id="export" href="#">Export last 7 days (CSV)</a>
+</div>
+<div class="card grid"><h2>Historical trend, last 24 hours</h2><div class="chart"><canvas id="trend"></canvas></div></div>
+<div class="grid g21">
+  <div class="card"><h2>Today vs expected vs 28-day average</h2><div class="chart"><canvas id="expected"></canvas></div></div>
+  <div class="card"><h2>Peak hours</h2><ul class="list" id="peaks"></ul></div>
+</div>
+<div class="grid g2">
+  <div class="card"><h2>Daily comparison</h2><div class="chart"><canvas id="daily"></canvas></div></div>
+  <div class="card"><h2>Weekly comparison</h2><div class="chart"><canvas id="weekly"></canvas></div></div>
+</div>
+<div class="card"><h2>Unusual increases (last 7 days)</h2><div class="table-wrap"><table>
+  <thead><tr><th>Date</th><th>Hour</th><th>Zone</th><th>Crowd</th><th>Usual</th><th>Increase</th></tr></thead>
+  <tbody id="unusual"></tbody></table></div></div>
+{% endblock %}
