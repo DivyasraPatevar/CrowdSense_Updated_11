@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: crowdsense
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-render.txt
+    startCommand: gunicorn --workers 1 --threads 8 --timeout 120 --bind 0.0.0.0:$PORT "app:create_app()"
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: CROWDSENSE_HOST
+        value: 0.0.0.0
+      - key: CROWDSENSE_ADMIN_USERNAME
+        sync: false
+      - key: CROWDSENSE_ADMIN_PASSWORD
+        sync: false

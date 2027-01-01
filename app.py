@@ -6,6 +6,7 @@
 import argparse
 import getpass
 import logging
+import os
 from pathlib import Path
 
 from flask import Flask, jsonify, render_template, request
@@ -39,6 +40,16 @@ def create_app(overrides=None):
             item.unlink(missing_ok=True)
     db.execute("UPDATE sources SET path = NULL")
     db.execute("UPDATE alerts SET resolved_at = updated_at WHERE resolved_at IS NULL")
+
+    # Optional cloud bootstrap: create the first admin when /setup is unreachable remotely.
+    admin_user = os.environ.get("CROWDSENSE_ADMIN_USERNAME", "").strip()
+    admin_pass = os.environ.get("CROWDSENSE_ADMIN_PASSWORD", "")
+    if admin_user and admin_pass and not security.has_admin(db):
+        problem = security.validate_credentials(admin_user, admin_pass)
+        if problem:
+            app.logger.warning("Skipping env admin bootstrap: %s", problem)
+        else:
+            security.create_admin(db, admin_user, admin_pass)
 
     alerts = AlertEngine(db)
     recommendations = RecommendationEngine(db)
