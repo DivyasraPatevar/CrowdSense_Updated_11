@@ -44,9 +44,9 @@ def overview():
     capacity = sum(z["capacity"] for z in zones)
     status = classify(total, capacity, settings) if capacity else "green"
     suggestions = sorted((z for z in zones if z["status"] != "red"), key=lambda z: z["percent"])[:3]
-    ext("recommendations").generate(place["id"], "demo" if live is None else ("video" if live["mode"] == "video" else "ai"), zones)
-    recommendations = ext("recommendations").list(place["id"], "public",
-                                                 "demo" if live is None else ("ai"))
+    dataset = "demo" if live is None else "ai"
+    ext("recommendations").generate(place["id"], dataset, zones)
+    recommendations = ext("recommendations").list(place["id"], "public", dataset)
     return jsonify(location=place, source=source, zones=zones, uncovered=uncovered, total=total,
                    capacity=capacity, status=status, label=LABELS[status],
                    high_zones=[z["zone"] for z in zones if z["status"] == "red"],

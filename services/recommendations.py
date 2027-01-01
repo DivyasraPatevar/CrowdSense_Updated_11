@@ -65,7 +65,11 @@ class RecommendationEngine:
             count, capacity = z["count"], z["capacity"]
             percent = z["percent"]
             status = z["status"]
-            average = z.get("average")
+            if "average" in z:
+                average = z.get("average")
+            else:
+                hist_avg = history.average_for_now(self.db, zone_id, dataset, now)
+                average = None if hist_avg is None else round(hist_avg)
             growth = self._growth(zone_id, dataset)
 
             key = f"{zone_id}:status:{status}"

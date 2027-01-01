@@ -261,6 +261,39 @@ def test_recommendation_api_and_status(admin, app):
         assert stored["status"] == "In Progress"
 
 
+def test_public_overview_published_video(client, app):
+    zone = first_zone(app)
+    app.extensions["detector"].state = {
+        "state": "running", "source_id": 1, "source": "clip.mp4", "mode": "video",
+        "location_id": 1, "location": "Central Railway Station", "loop": False,
+        "publish": True, "counts": {zone["id"]: 3},
+    }
+    response = client.get("/api/public/overview?location=1")
+    assert response.status_code == 200
+    data = response.get_json()
+    assert data["source"]["mode"] == "video"
+    assert isinstance(data["recommendations"], list)
+    datasets = {r["dataset"] for r in app.extensions["db"].query(
+        "SELECT DISTINCT dataset FROM recommendations WHERE resolved_at IS NULL")}
+    assert datasets <= {"ai"}
+
+
+def test_public_overview_keeps_admin_unusual_increase(admin, app):
+    zone = first_zone(app)
+    app.extensions["simulator"].counts[zone["id"]] = float(zone["capacity"])
+    before = admin.get("/api/admin/overview?location=1&dataset=demo").get_json()["recommendations"]
+    assert any(r["condition_key"] == f"{zone['id']}:unusual_increase" for r in before)
+
+    assert admin.get("/api/public/overview?location=1").status_code == 200
+
+    after = admin.get("/api/admin/recommendations?location=1&dataset=demo").get_json()
+    assert any(r["condition_key"] == f"{zone['id']}:unusual_increase" for r in after)
+
+
+def test_non_ascii_location_returns_404(client):
+    assert client.get("/api/public/overview?location=%C2%B2").status_code == 404
+
+
 # ---- upload and real AI detection -------------------------------------------
 def upload(client, content, name="clip.mp4", authorised="yes"):
     return client.post("/api/admin/sources/upload", headers=headers(client),

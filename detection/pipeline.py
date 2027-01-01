@@ -145,6 +145,8 @@ class DetectionManager:
                     if is_file and loop and processed:
                         capture.release()
                         capture = open_capture(source)
+                        if not capture.isOpened():
+                            raise RuntimeError("Could not reopen the video file.")
                         detector.reset_tracker()
                         history.clear()
                         started, position = time.time(), 0

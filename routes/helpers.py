@@ -12,7 +12,7 @@ def selected_location():
     raw = request.args.get("location", "")
     if not raw:
         return repo.locations(db)[0]
-    found = repo.location(db, int(raw)) if raw.isdigit() and len(raw) < 10 else None
+    found = repo.location(db, int(raw)) if raw.isascii() and raw.isdigit() and len(raw) < 10 else None
     if not found:
         abort(404, "Unknown location.")
     return found
